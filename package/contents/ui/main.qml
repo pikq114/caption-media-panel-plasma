@@ -9,6 +9,9 @@ import "providers"
 PlasmoidItem {
     id: root
 
+    // 去掉部件自身背景，使其在面板/桌面上透明
+    Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
+
     readonly property alias media: media
     readonly property alias transcript: transcript
     readonly property alias clock: clock
@@ -22,9 +25,9 @@ PlasmoidItem {
     // Both read the same AudioLevels, so cava runs once for either or both.
     readonly property bool animationsEnabled: Kirigami.Units.longDuration > 0
     readonly property color equalizerColor: Plasmoid.configuration.equalizerUseAccent
-        ? Kirigami.Theme.highlightColor : Plasmoid.configuration.equalizerColor
+    ? Kirigami.Theme.highlightColor : Plasmoid.configuration.equalizerColor
     readonly property bool panelEqualizerShown: Plasmoid.configuration.panelEqualizer && live
-        && Plasmoid.formFactor !== PlasmaCore.Types.Vertical
+    && Plasmoid.formFactor !== PlasmaCore.Types.Vertical
     readonly property bool popupEqualizerShown: Plasmoid.configuration.popupEqualizer && expanded
 
     function seekTo(ms) {

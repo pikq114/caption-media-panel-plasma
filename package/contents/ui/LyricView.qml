@@ -14,6 +14,9 @@ ListView {
     property font textFont
     property int animationDuration: 250
     property int horizontalAlignment: Text.AlignLeft
+    property bool outlineEnabled: false
+    property color outlineColor: "#000000"
+    property int outlineWidth: 1
 
     // Current line sits on the first row for 1-2 lines (upcoming line below),
     // and in the middle for 3+ (previous above, upcoming below).
@@ -46,7 +49,7 @@ ListView {
         currentIndex = Math.max(0, targetIndex);
     }
 
-    delegate: PlasmaComponents3.Label {
+    delegate: OutlinedLabel {
         required property int index
         required property var modelData
 
@@ -59,6 +62,9 @@ ListView {
         textFormat: Text.PlainText
         horizontalAlignment: list.horizontalAlignment
         verticalAlignment: Text.AlignVCenter
+        outlineEnabled: list.outlineEnabled
+        outlineColor: list.outlineColor
+        outlineWidth: list.outlineWidth
         opacity: index === list.targetIndex && list.active ? 1 : 0.45
 
         Behavior on opacity {

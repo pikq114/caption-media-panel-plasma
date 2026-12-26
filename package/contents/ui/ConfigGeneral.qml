@@ -32,6 +32,9 @@ KCM.SimpleKCM {
     property alias cfg_panelEqualizerOpacity: panelEqualizerOpacity.value
     property alias cfg_popupEqualizerOpacity: popupEqualizerOpacity.value
     property alias cfg_popupAmbient: popupAmbient.checked
+    property alias cfg_textOutlineEnabled: textOutlineEnabled.checked
+    property alias cfg_textOutlineColor: textOutlineColor.color
+    property alias cfg_textOutlineWidth: textOutlineWidth.value
 
     Kirigami.FormLayout {
         QQC2.ComboBox {
@@ -142,6 +145,38 @@ KCM.SimpleKCM {
 
         Item {
             Kirigami.FormData.isSection: true
+        }
+
+        QQC2.CheckBox {
+            id: textOutlineEnabled
+            Kirigami.FormData.label: i18n("Text outline:")
+            text: i18n("Draw an outline around panel text")
+        }
+
+        RowLayout {
+            Kirigami.FormData.label: i18n("Outline color:")
+            enabled: textOutlineEnabled.checked
+
+            KQuickControls.ColorButton {
+                id: textOutlineColor
+                showAlphaChannel: false
+                dialogTitle: i18n("Text Outline Color")
+            }
+        }
+
+        RowLayout {
+            Kirigami.FormData.label: i18n("Outline width:")
+            enabled: textOutlineEnabled.checked
+
+            QQC2.SpinBox {
+                id: textOutlineWidth
+                from: 1
+                to: 3
+            }
+
+            QQC2.Label {
+                text: i18nc("pixels", "px")
+            }
         }
 
         QQC2.CheckBox {

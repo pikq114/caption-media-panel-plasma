@@ -28,6 +28,10 @@ Item {
     property font textFont
     property int horizontalAlignment: Text.AlignLeft
 
+    property bool outlineEnabled: false
+    property color outlineColor: "#000000"
+    property int outlineWidth: 1
+
     // Space between the active and the next line.
     property real gap: Kirigami.Units.gridUnit
     // Width of the waiting line's slot; longer text fades out at its end.
@@ -137,18 +141,17 @@ Item {
         id: strip
         height: parent.height
 
-        PlasmaComponents3.Label {
+        OutlinedLabel {
             id: current
             anchors.verticalCenter: parent.verticalCenter
             font: marquee.textFont
             maximumLineCount: 1
             textFormat: Text.PlainText
-            // The outgoing line fades out while it slides away, so dropping it
-            // at the swap is invisible even where the alignment leaves its
-            // tail in view.
+            outlineEnabled: marquee.outlineEnabled
+            outlineColor: marquee.outlineColor
+            outlineWidth: marquee.outlineWidth
             opacity: marquee._sliding ? 0 : (marquee.active ? 1 : 0.6)
 
-            // Shorter than the slide, so the line is gone before the swap.
             Behavior on opacity {
                 enabled: !marquee._swapping && marquee.animationDuration > 0
                 OpacityAnimator {
@@ -156,7 +159,6 @@ Item {
                 }
             }
         }
-
         // The waiting line, cut to its slot. While sliding in, the slot grows
         // to the full text so the faded tail is revealed.
         FadedLine {
@@ -220,13 +222,16 @@ Item {
                 maskSpreadAtMin: 1.0
             }
 
-            PlasmaComponents3.Label {
+            OutlinedLabel {
                 id: label
                 anchors.verticalCenter: parent.verticalCenter
                 text: line.text
                 font: marquee.textFont
                 maximumLineCount: 1
                 textFormat: Text.PlainText
+                outlineEnabled: marquee.outlineEnabled
+                outlineColor: marquee.outlineColor
+                outlineWidth: marquee.outlineWidth
             }
         }
 
