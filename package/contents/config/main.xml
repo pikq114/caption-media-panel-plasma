@@ -96,6 +96,7 @@
         <entry name="dummyForOtherMedia" type="Bool">
             <default>false</default>
         </entry>
+
         <entry name="textOutlineEnabled" type="Bool">
             <default>false</default>
         </entry>
@@ -105,6 +106,7 @@
         <entry name="textOutlineWidth" type="Int">
             <default>1</default>
         </entry>
+
         <entry name="customTrackColor" type="Bool">
             <default>false</default>
         </entry>
@@ -124,6 +126,10 @@
         </entry>
         <entry name="lyricColor" type="Color">
             <default>#ffffff</default>
+        </entry>
+
+        <entry name="transparentBackground" type="Bool">
+            <default>true</default>
         </entry>
     </group>
 </kcfg>

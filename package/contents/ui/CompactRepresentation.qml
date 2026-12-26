@@ -209,6 +209,14 @@ MouseArea {
         opacity: root.live ? 1 : 0.5
     }
 
+    Rectangle {
+        anchors.fill: parent
+        visible: !Plasmoid.configuration.transparentBackground
+        color: Kirigami.Theme.backgroundColor
+        radius: Kirigami.Units.smallSpacing
+        z: -1
+    }
+
     // Behind the caption; declared first, so the text is drawn on top. A
     // compact block (not the caption's width) on the side the text is aligned to.
     Loader {

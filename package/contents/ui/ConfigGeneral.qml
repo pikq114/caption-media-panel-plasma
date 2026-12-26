@@ -41,6 +41,7 @@ KCM.SimpleKCM {
     property alias cfg_artistColor: artistColor.color
     property alias cfg_customLyricColor: customLyricColor.checked
     property alias cfg_lyricColor: lyricColor.color
+    property alias cfg_transparentBackground: transparentBackground.checked
 
     Kirigami.FormLayout {
         QQC2.ComboBox {
@@ -230,6 +231,12 @@ KCM.SimpleKCM {
                 showAlphaChannel: false
                 dialogTitle: i18n("Lyrics Color")
             }
+        }
+
+        QQC2.CheckBox {
+            id: transparentBackground
+            Kirigami.FormData.label: i18n("Background:")
+            text: i18n("Transparent background (uncheck for opaque)")
         }
 
         QQC2.CheckBox {

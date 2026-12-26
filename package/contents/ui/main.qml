@@ -9,9 +9,6 @@ import "providers"
 PlasmoidItem {
     id: root
 
-    // 去掉部件自身背景，使其在面板/桌面上透明
-    Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
-
     readonly property alias media: media
     readonly property alias transcript: transcript
     readonly property alias clock: clock
@@ -37,6 +34,8 @@ PlasmoidItem {
     readonly property color lyricColor: Plasmoid.configuration.customLyricColor
     ? Plasmoid.configuration.lyricColor : Kirigami.Theme.textColor
 
+
+
     function seekTo(ms) {
         if (demo) {
             clock.sync(ms);
@@ -49,6 +48,11 @@ PlasmoidItem {
 
     Plasmoid.icon: "media-view-subtitles-symbolic"
     Plasmoid.status: live ? PlasmaCore.Types.ActiveStatus : PlasmaCore.Types.PassiveStatus
+
+    // 去掉部件自身背景，使其在面板/桌面上透明
+    Plasmoid.backgroundHints: Plasmoid.configuration.transparentBackground
+    ? PlasmaCore.Types.NoBackground
+    : PlasmaCore.Types.DefaultBackground
 
     toolTipMainText: media.hasPlayer ? (media.track || media.identity) : i18n("Caption Media Panel")
     toolTipSubText: {
