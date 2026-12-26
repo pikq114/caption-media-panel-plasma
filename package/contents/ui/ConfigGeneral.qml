@@ -35,6 +35,12 @@ KCM.SimpleKCM {
     property alias cfg_textOutlineEnabled: textOutlineEnabled.checked
     property alias cfg_textOutlineColor: textOutlineColor.color
     property alias cfg_textOutlineWidth: textOutlineWidth.value
+    property alias cfg_customTrackColor: customTrackColor.checked
+    property alias cfg_trackColor: trackColor.color
+    property alias cfg_customArtistColor: customArtistColor.checked
+    property alias cfg_artistColor: artistColor.color
+    property alias cfg_customLyricColor: customLyricColor.checked
+    property alias cfg_lyricColor: lyricColor.color
 
     Kirigami.FormLayout {
         QQC2.ComboBox {
@@ -176,6 +182,53 @@ KCM.SimpleKCM {
 
             QQC2.Label {
                 text: i18nc("pixels", "px")
+            }
+        }
+
+
+        Item {
+            Kirigami.FormData.isSection: true
+        }
+
+        RowLayout {
+            Kirigami.FormData.label: i18n("Title color:")
+            QQC2.CheckBox {
+                id: customTrackColor
+                text: i18n("Custom")
+            }
+            KQuickControls.ColorButton {
+                id: trackColor
+                enabled: customTrackColor.checked
+                showAlphaChannel: false
+                dialogTitle: i18n("Title Color")
+            }
+        }
+
+        RowLayout {
+            Kirigami.FormData.label: i18n("Artist color:")
+            QQC2.CheckBox {
+                id: customArtistColor
+                text: i18n("Custom")
+            }
+            KQuickControls.ColorButton {
+                id: artistColor
+                enabled: customArtistColor.checked
+                showAlphaChannel: false
+                dialogTitle: i18n("Artist Color")
+            }
+        }
+
+        RowLayout {
+            Kirigami.FormData.label: i18n("Lyrics color:")
+            QQC2.CheckBox {
+                id: customLyricColor
+                text: i18n("Custom")
+            }
+            KQuickControls.ColorButton {
+                id: lyricColor
+                enabled: customLyricColor.checked
+                showAlphaChannel: false
+                dialogTitle: i18n("Lyrics Color")
             }
         }
 

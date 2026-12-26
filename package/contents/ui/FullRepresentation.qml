@@ -173,11 +173,12 @@ PlasmaExtras.Representation {
                         level: 4
                         elide: Text.ElideRight
                         text: root.media.hasPlayer ? (root.media.track || root.media.identity) : (root.demo ? i18n("Demo") : i18n("No media playing"))
+                        color: root.trackColor
                     }
                     PlasmaComponents3.Label {
                         Layout.fillWidth: true
                         elide: Text.ElideRight
-                        opacity: 0.7
+                        color: root.artistColor
                         visible: text.length > 0
                         text: {
                             const parts = [];
@@ -485,6 +486,7 @@ PlasmaExtras.Representation {
                         PlasmaComponents3.Label {
                             Layout.fillWidth: true
                             text: row.modelData.text
+                            color: root.lyricColor
                             textFormat: Text.PlainText
                             wrapMode: Text.Wrap
                             // Opacity only: switching to bold would reflow the line. Short

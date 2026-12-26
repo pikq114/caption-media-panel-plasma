@@ -20,8 +20,11 @@ Item {
     property int outlineWidth: 1
 
     readonly property int _pad: outlineEnabled ? Math.max(1, outlineWidth) : 0
+    readonly property string _outlineText: textFormat === Text.PlainText
+    ? text : text.replace(/<[^>]*>/g, "")
     readonly property bool useNativeOutline: outlineEnabled && outlineWidth <= 1
-    readonly property bool useOffsetOutline: outlineEnabled && outlineWidth > 1
+    && textFormat === Text.PlainText
+    readonly property bool useOffsetOutline: outlineEnabled && !useNativeOutline
 
     implicitWidth: mainLabel.implicitWidth + _pad * 2
     implicitHeight: mainLabel.implicitHeight + _pad * 2
@@ -38,8 +41,8 @@ Item {
             width: root.width - root._pad * 2
             height: root.height - root._pad * 2
 
-            text: root.text
-            textFormat: root.textFormat
+            text: root._outlineText
+            textFormat: Text.PlainText
             font: root.font
             color: root.outlineColor
             horizontalAlignment: root.horizontalAlignment

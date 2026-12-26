@@ -23,6 +23,40 @@ MouseArea {
     readonly property color outlineColor: cfg.textOutlineColor || "#000000"
     readonly property int outlineWidth: Math.max(1, Math.min(3, cfg.textOutlineWidth || 1))
 
+    function escapeHtml(s) {
+        return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function colorHex(c) {
+        return Qt.rgba(c.r, c.g, c.b, 1).toString();
+    }
+
+    readonly property string titleMarkup: {
+        if (!root.live) {
+            return "";
+        }
+        const track = root.media.track || (root.demo ? i18n("Demo") : "");
+        const artist = root.media.artist || "";
+        if (!track && !artist) {
+            return "";
+        }
+        const a = compact.escapeHtml(artist);
+        const t = compact.escapeHtml(track);
+        const ac = compact.colorHex(root.artistColor);
+        const tc = compact.colorHex(root.trackColor);
+        if (artist && track) {
+            return `<font color="${ac}">${a}</font> - <font color="${tc}">${t}</font>`;
+        }
+        if (artist) {
+            return `<font color="${ac}">${a}</font>`;
+        }
+        return `<font color="${tc}">${t}</font>`;
+    }
+
     // 歌名/歌手：默认显示“歌手 - 歌名”；只想显示纯歌名就改成 return track;
     readonly property string titleText: {
         if (!root.live) {
@@ -220,13 +254,12 @@ MouseArea {
             width: parent.width
             height: compact.showTitle ? compact.titleRowHeight : 0
             visible: compact.showTitle
-            text: compact.titleText
+            text: compact.titleMarkup
+            textFormat: Text.StyledText
             font: compact.titleFont
-            color: Kirigami.Theme.textColor
-            opacity: 0.85
+            color: root.trackColor
             elide: Text.ElideRight
             maximumLineCount: 1
-            textFormat: Text.PlainText
             horizontalAlignment: compact.textAlignment
             verticalAlignment: Text.AlignVCenter
             outlineEnabled: compact.outlineEnabled
@@ -268,6 +301,7 @@ MouseArea {
                 outlineEnabled: compact.outlineEnabled
                 outlineColor: compact.outlineColor
                 outlineWidth: compact.outlineWidth
+                textColor: root.lyricColor
             }
         }
     }
@@ -289,6 +323,7 @@ MouseArea {
             outlineEnabled: compact.outlineEnabled
             outlineColor: compact.outlineColor
             outlineWidth: compact.outlineWidth
+            textColor: root.lyricColor
         }
     }
 }

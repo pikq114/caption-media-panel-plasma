@@ -17,6 +17,7 @@ ListView {
     property bool outlineEnabled: false
     property color outlineColor: "#000000"
     property int outlineWidth: 1
+    property color textColor: Kirigami.Theme.textColor
 
     // Current line sits on the first row for 1-2 lines (upcoming line below),
     // and in the middle for 3+ (previous above, upcoming below).
@@ -53,10 +54,12 @@ ListView {
         required property int index
         required property var modelData
 
+
         width: ListView.view.width
         height: list.rowHeight
         text: modelData.text
         font: list.textFont
+        color: list.textColor
         elide: Text.ElideRight
         maximumLineCount: 1
         textFormat: Text.PlainText

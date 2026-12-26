@@ -29,6 +29,13 @@ PlasmoidItem {
     readonly property bool panelEqualizerShown: Plasmoid.configuration.panelEqualizer && live
     && Plasmoid.formFactor !== PlasmaCore.Types.Vertical
     readonly property bool popupEqualizerShown: Plasmoid.configuration.popupEqualizer && expanded
+    readonly property color trackColor: Plasmoid.configuration.customTrackColor
+    ? Plasmoid.configuration.trackColor : Kirigami.Theme.textColor
+    readonly property color artistColor: Plasmoid.configuration.customArtistColor
+    ? Plasmoid.configuration.artistColor
+    : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.75)
+    readonly property color lyricColor: Plasmoid.configuration.customLyricColor
+    ? Plasmoid.configuration.lyricColor : Kirigami.Theme.textColor
 
     function seekTo(ms) {
         if (demo) {

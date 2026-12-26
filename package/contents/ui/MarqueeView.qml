@@ -31,6 +31,7 @@ Item {
     property bool outlineEnabled: false
     property color outlineColor: "#000000"
     property int outlineWidth: 1
+    property color textColor: Kirigami.Theme.textColor
 
     // Space between the active and the next line.
     property real gap: Kirigami.Units.gridUnit
@@ -151,6 +152,7 @@ Item {
             outlineColor: marquee.outlineColor
             outlineWidth: marquee.outlineWidth
             opacity: marquee._sliding ? 0 : (marquee.active ? 1 : 0.6)
+            color: marquee.textColor
 
             Behavior on opacity {
                 enabled: !marquee._swapping && marquee.animationDuration > 0
@@ -232,6 +234,7 @@ Item {
                 outlineEnabled: marquee.outlineEnabled
                 outlineColor: marquee.outlineColor
                 outlineWidth: marquee.outlineWidth
+                color: marquee.textColor
             }
         }
 
