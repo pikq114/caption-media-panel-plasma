@@ -118,3 +118,8 @@ tests/fake_mpris_player.py --identity Spotify --desktop-entry spotify \
 
 YouTube captions, YouTube Music lyrics and NetEase lyrics come from unofficial APIs (no key, no login). They can change
 at any time; when one stops working, the widget falls back to the next source, down to LRCLIB.
+
+## Fork description 
+
+Assistant by Deepseek
+- Add customization function 
