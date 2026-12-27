@@ -1,5 +1,6 @@
 import QtQuick
 import org.kde.plasma.components as PlasmaComponents3
+import org.kde.kirigami as Kirigami
 
 // Lyric-style view: the transcript is a column of lines that slides up by one
 // row whenever the cue changes. Animation only runs during that slide.
@@ -50,25 +51,55 @@ ListView {
         currentIndex = Math.max(0, targetIndex);
     }
 
-    delegate: OutlinedLabel {
+    delegate: Item {
+        id: rowItem
+
         required property int index
         required property var modelData
 
+        readonly property bool isCurrent: index === list.targetIndex && list.active
+        readonly property int dist: Math.abs(index - list.currentIndex)
+        readonly property real rowOpacity: isCurrent
+        ? 1.0
+        : dist === 1 ? 0.42
+        : dist === 2 ? 0.25
+        : 0.16
 
         width: ListView.view.width
         height: list.rowHeight
-        text: modelData.text
-        font: list.textFont
-        color: list.textColor
+
+        Rectangle {
+            anchors.fill: parent
+            anchors.topMargin: 1
+            anchors.bottomMargin: 1
+            radius: 6
+            visible: rowItem.isCurrent
+            color: Qt.rgba(Kirigami.Theme.highlightColor.r,
+                           Kirigami.Theme.highlightColor.g,
+                           Kirigami.Theme.highlightColor.b, 0.18)
+            border.width: 0
+        }
+
+    OutlinedLabel {
+        anchors.fill: parent
+        text: rowItem.modelData.text
+        font: {
+            const f = Qt.font(list.textFont);
+            f.bold = rowItem.isCurrent;
+            return f;
+        }
+        color: rowItem.isCurrent
+        ? Qt.lighter(list.textColor, 1.25)
+        : list.textColor
         elide: Text.ElideRight
         maximumLineCount: 1
         textFormat: Text.PlainText
         horizontalAlignment: list.horizontalAlignment
         verticalAlignment: Text.AlignVCenter
+        opacity: rowItem.rowOpacity
         outlineEnabled: list.outlineEnabled
         outlineColor: list.outlineColor
         outlineWidth: list.outlineWidth
-        opacity: index === list.targetIndex && list.active ? 1 : 0.45
 
         Behavior on opacity {
             enabled: list.animationDuration > 0
@@ -76,5 +107,6 @@ ListView {
                 duration: list.animationDuration
             }
         }
+    }
     }
 }
