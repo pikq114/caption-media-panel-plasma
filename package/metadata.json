@@ -6,15 +6,17 @@
                 "Name": "David"
             }
         ],
-        "BugReportUrl": "https://github.com/Davidaprilio/caption-media-panel-plasma/issues",
+        "BugReportUrl": "https://github.com/pikq114/caption-media-panel-plasma/issues",
         "Category": "Multimedia",
         "Description": "Synced lyrics and captions for whatever is playing",
+        "Description[zh_CN]": "为正在播放的媒体显示同步歌词和字幕",
         "Icon": "media-view-subtitles-symbolic",
         "Id": "io.github.davidaprilio.captionpanel",
         "License": "GPL-2.0-or-later",
         "Name": "Caption Media Panel",
-        "Version": "0.1.1",
-        "Website": "https://github.com/Davidaprilio/caption-media-panel-plasma"
+        "Name[zh_CN]": "字幕媒体面板",
+        "Version": "0.1.2",
+        "Website": "https://github.com/pikq114/caption-media-panel-plasma"
     },
     "KPackageStructure": "Plasma/Applet",
     "X-Plasma-API-Minimum-Version": "6.0"
