@@ -1,0 +1,180 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: caption-media-panel-plasma\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Background:"
+msgstr "背景："
+
+msgid "Transparent background (uncheck for opaque)"
+msgstr "透明背景（取消勾选为不透明）"
+
+msgid "Display mode:"
+msgstr "显示模式："
+
+msgid "Lyric (lines move up)"
+msgstr "滚动歌词（行向上移动）"
+
+msgid "Marquee (next line waits on the right)"
+msgstr "跑马灯（下一句在右侧等待）"
+
+msgid "Text alignment:"
+msgstr "文本对齐："
+
+msgid "Left"
+msgstr "左对齐"
+
+msgid "Center"
+msgstr "居中"
+
+msgid "Right"
+msgstr "右对齐"
+
+msgid "Visible lines:"
+msgstr "可见行数："
+
+msgid "Width:"
+msgstr "宽度："
+
+msgid "Automatic (fits the longest line)"
+msgstr "自动（适应最长行）"
+
+msgid "Fixed:"
+msgstr "固定："
+
+msgctxt "pixels"
+msgid "px"
+msgstr "像素"
+
+msgid "Maximum automatic width:"
+msgstr "最大自动宽度："
+
+msgid "Font size:"
+msgstr "字体大小："
+
+msgid "Theme"
+msgstr "主题默认"
+
+msgctxt "font points"
+msgid "pt"
+msgstr "磅"
+
+msgid "Line animation:"
+msgstr "换行动画："
+
+msgctxt "milliseconds"
+msgid "ms"
+msgstr "毫秒"
+
+msgid "Marquee speed:"
+msgstr "跑马灯速度："
+
+msgctxt "pixels per second"
+msgid "px/s"
+msgstr "像素/秒"
+
+msgid "Text outline:"
+msgstr "字体描边："
+
+msgid "Draw an outline around panel text"
+msgstr "在面板文字周围绘制描边"
+
+msgid "Outline color:"
+msgstr "描边颜色："
+
+msgid "Text Outline Color"
+msgstr "选择描边颜色"
+
+msgid "Outline width:"
+msgstr "描边宽度："
+
+msgid "Title color:"
+msgstr "歌名颜色："
+
+msgid "Custom"
+msgstr "自定义"
+
+msgid "Title Color"
+msgstr "选择歌名颜色"
+
+msgid "Artist color:"
+msgstr "歌手颜色："
+
+msgid "Artist Color"
+msgstr "选择歌手颜色"
+
+msgid "Lyrics color:"
+msgstr "歌词颜色："
+
+msgid "Lyrics Color"
+msgstr "选择歌词颜色"
+
+msgid "Equalizer:"
+msgstr "均衡器："
+
+msgid "Behind the caption in the panel"
+msgstr "显示在面板歌词后方"
+
+msgid "Behind the title in the popup"
+msgstr "显示在弹窗标题后方"
+
+msgid "Follow the audio output (runs cava while an equalizer is visible)"
+msgstr "跟随音频输出（显示均衡器时运行 cava）"
+
+msgid "the Qt WebSockets QML module (Debian/Ubuntu: qml6-module-qtwebsockets, Arch: qt6-websockets, Fedora: qt6-qtwebsockets)"
+msgstr "Qt WebSockets QML 模块（Debian/Ubuntu: qml6-module-qtwebsockets，Arch: qt6-websockets，Fedora: qt6-qtwebsockets）"
+
+msgid "Not available yet, install %1. Until then the bars move decoratively."
+msgstr "尚不可用，请安装 %1。在此之前频谱条仅作装饰性跳动。"
+
+msgid "Equalizer color:"
+msgstr "均衡器颜色："
+
+msgid "Accent color"
+msgstr "使用强调色"
+
+msgid "Equalizer Color"
+msgstr "选择均衡器颜色"
+
+msgid "Panel equalizer opacity:"
+msgstr "面板均衡器不透明度："
+
+msgctxt "percent"
+msgid "%1%"
+msgstr "%1%"
+
+msgid "Popup equalizer opacity:"
+msgstr "弹窗均衡器不透明度："
+
+msgid "Popup:"
+msgstr "弹窗："
+
+msgid "Ambient mode: the artwork glows behind the header"
+msgstr "氛围模式：专辑封面在顶部标题后方发光"
+
+msgid "Sources:"
+msgstr "歌词源："
+
+msgid "Synced lyrics from NetEase Cloud Music (Spotify, YouTube Music)"
+msgstr "从网易云音乐获取同步歌词（支持 Spotify、YouTube Music）"
+
+msgid "Romanized lyrics when available (e.g. romaji), else the original"
+msgstr "有罗马音歌词时优先显示（如日文罗马音），否则显示原文"
+
+msgid "Synced lyrics from YouTube Music (Spotify, YouTube Music)"
+msgstr "从 YouTube Music 获取同步歌词（支持 Spotify、YouTube Music）"
+
+msgid "Synced lyrics from LRCLIB (Spotify, YouTube Music)"
+msgstr "从 LRCLIB 获取同步歌词（支持 Spotify、YouTube Music）"
+
+msgid "Testing:"
+msgstr "测试："
+
+msgid "Show the dummy transcript for media without captions (non-YouTube)"
+msgstr "对没有字幕的媒体（非 YouTube）显示模拟歌词"
+
+msgid "Play the dummy transcript when no player is running"
+msgstr "没有播放器运行时播放模拟歌词"
