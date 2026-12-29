@@ -88,12 +88,12 @@ PlasmoidItem {
         // YouTube captions: for YouTube Music those are often translations.
         // Plain YouTube videos are only claimed by YouTubeProvider.
         providers: [
+            YouTubeMusicProvider {
+                enabled: Plasmoid.configuration.ytmusicLyricsEnabled
+            },
             NeteaseProvider {
                 enabled: Plasmoid.configuration.neteaseEnabled
                 preferRomanized: Plasmoid.configuration.preferRomanized
-            },
-            YouTubeMusicProvider {
-                enabled: Plasmoid.configuration.ytmusicLyricsEnabled
             },
             LrclibProvider {
                 enabled: Plasmoid.configuration.lrclibEnabled

@@ -68,17 +68,6 @@ ListView {
         width: ListView.view.width
         height: list.rowHeight
 
-        Rectangle {
-            anchors.fill: parent
-            anchors.topMargin: 1
-            anchors.bottomMargin: 1
-            radius: 6
-            visible: rowItem.isCurrent
-            color: Qt.rgba(Kirigami.Theme.highlightColor.r,
-                           Kirigami.Theme.highlightColor.g,
-                           Kirigami.Theme.highlightColor.b, 0.18)
-            border.width: 0
-        }
 
     OutlinedLabel {
         anchors.fill: parent
