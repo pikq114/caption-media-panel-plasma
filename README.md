@@ -122,4 +122,11 @@ at any time; when one stops working, the widget falls back to the next source, d
 ## Fork description 
 
 Assistant by Deepseek
-- Add customization function 
+
+- **Transparent / opaque background toggle**
+- **Panel title display** with separately colorable artist and track name
+- **Text outline** with configurable color and 1–3 px width
+- **Custom colors** for title, artist and lyrics, with theme fallback
+- **Enhanced current-line highlight**: the current lyric line is bold and brighter; surrounding lines fade out by distance
+- **Simplified Chinese (`zh_CN`) localization** for settings and widget metadata
+- **YouTube Music matching fix** to avoid same-artist wrong-song results
