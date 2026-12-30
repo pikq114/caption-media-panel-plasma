@@ -106,7 +106,7 @@ QtObject {
             }
             const ok = request.status === 200 && request.responseText.length > 0;
             if (!ok) {
-                console.warn("captionpanel:", job.method, job.url.split("?")[0], "failed with HTTP", request.status);
+                console.warn("styledmediapanel:", job.method, job.url.split("?")[0], "failed with HTTP", request.status);
             }
             job.callback(ok, request.responseText, request.status);
         };
@@ -129,7 +129,7 @@ QtObject {
 
     function _startCurl(job) {
         if (job.method !== "GET") {
-            console.warn("captionpanel: cookieless requests support GET only");
+            console.warn("styledmediapanel: cookieless requests support GET only");
             job.callback(false, "", 0);
             return;
         }
@@ -164,7 +164,7 @@ QtObject {
         }
         const ok = status === 200 && body.length > 0;
         if (!ok) {
-            console.warn("captionpanel: GET", job.url.split("?")[0], "failed with HTTP", status, data["stderr"] || "");
+            console.warn("styledmediapanel: GET", job.url.split("?")[0], "failed with HTTP", status, data["stderr"] || "");
         }
         job.callback(ok, body, status);
     }

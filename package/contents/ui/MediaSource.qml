@@ -140,7 +140,7 @@ Item {
         try {
             metadata = JSON.parse(stdout).data;
         } catch (e) {
-            console.warn("captionpanel: could not read browser media metadata:", e);
+            console.warn("styledmediapanel: could not read browser media metadata:", e);
             return _noBrowserMedia;
         }
         const field = name => metadata[name] ? metadata[name].data : "";

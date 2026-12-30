@@ -54,7 +54,7 @@ PlasmoidItem {
     ? PlasmaCore.Types.NoBackground
     : PlasmaCore.Types.DefaultBackground
 
-    toolTipMainText: media.hasPlayer ? (media.track || media.identity) : i18n("Caption Media Panel")
+    toolTipMainText: media.hasPlayer ? (media.track || media.identity) : i18n("Styled Media Panel")
     toolTipSubText: {
         if (!live) {
             return i18n("No media playing");

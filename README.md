@@ -1,6 +1,4 @@
-# Caption Media Panel
-
-**English** · [Bahasa Indonesia](README.id.md)
+# Styled Caption Panel 
 
 A KDE Plasma 6 panel widget that shows synced captions and lyrics for whatever is playing
 (any MPRIS player: browsers, Spotify, VLC, …).
@@ -91,11 +89,11 @@ provides. Without it the popup says "Can't tell what … is playing".
 ./scripts/dev.sh reload     # install + restart
 ./scripts/dev.sh view       # run in plasmoidviewer (needs: sudo pacman -S plasma-sdk)
 ./scripts/dev.sh lint       # qmllint
-./scripts/dev.sh package    # build dist/caption-media-panel-<version>.plasmoid (KDE Store upload)
+./scripts/dev.sh package    # build dist/styled-media-panel-<version>.plasmoid (KDE Store upload)
 ./scripts/dev.sh remove     # uninstall
 ```
 
-After installing: right-click the panel → **Add Widgets…** → search for "Caption Media Panel".
+After installing: right-click the panel → **Add Widgets…** → search for "Styled Media Panel".
 A `.plasmoid` file can also be installed with `kpackagetool6 -t Plasma/Applet -i <file>.plasmoid`.
 
 ## Tests
@@ -121,7 +119,9 @@ at any time; when one stops working, the widget falls back to the next source, d
 
 ## Fork description 
 
-Assistant by Deepseek
+**Assistant by Deepseek**
+
+Based on [Davidaprilio/caption-media-panel-plasma](https://github.com/Davidaprilio/caption-media-panel-plasma)
 
 - **Transparent / opaque background toggle**
 - **Panel title display** with separately colorable artist and track name

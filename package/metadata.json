@@ -4,19 +4,23 @@
             {
                 "Email": "david1.aprilio4@gmail.com",
                 "Name": "David"
+            },
+            {
+                "Email": "lim@zccu.qzz.io",
+                "Name": "Pikq114"
             }
         ],
-        "BugReportUrl": "https://github.com/pikq114/caption-media-panel-plasma/issues",
+        "BugReportUrl": "https://github.com/pikq114/styled-media-panel-plasma/issues",
         "Category": "Multimedia",
-        "Description": "Synced lyrics and captions for whatever is playing",
-        "Description[zh_CN]": "为正在播放的媒体显示同步歌词和字幕",
+        "Description": "Synced lyrics and captions for whatever is playing (Fork of Caption media panel)",
+        "Description[zh_CN]": "为正在播放的媒体显示同步歌词和字幕 (基于Caption media panel修改)",
         "Icon": "media-view-subtitles-symbolic",
-        "Id": "io.github.davidaprilio.captionpanel",
+        "Id": "io.github.pikq114.styledpanel",
         "License": "GPL-2.0-or-later",
-        "Name": "Caption Media Panel",
-        "Name[zh_CN]": "字幕媒体面板",
+        "Name": "Styled Caption Panel",
+        "Name[zh_CN]": "带样式媒体面板",
         "Version": "0.1.2",
-        "Website": "https://github.com/pikq114/caption-media-panel-plasma"
+        "Website": "https://github.com/pikq114/styled-media-panel-plasma"
     },
     "KPackageStructure": "Plasma/Applet",
     "X-Plasma-API-Minimum-Version": "6.0"

@@ -92,7 +92,7 @@ QtObject {
     }
 
     function setUnavailable(reason) {
-        console.warn("captionpanel:", providerId, "has no transcript:", reason);
+        console.warn("styledmediapanel:", providerId, "has no transcript:", reason);
         _set(TranscriptProvider.Unavailable, [], displayName);
     }
 

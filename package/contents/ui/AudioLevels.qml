@@ -87,7 +87,7 @@ Item {
         onNewData: (sourceName, data) => {
             disconnectSource(sourceName);
             if (data["exit code"] === 2) {
-                console.warn("captionpanel: cava is not installed; the equalizer stays decorative");
+                console.warn("styledmediapanel: cava is not installed; the equalizer stays decorative");
                 audio.available = false;
                 audio._disconnect();
             }

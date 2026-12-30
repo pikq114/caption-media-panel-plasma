@@ -158,7 +158,7 @@ def which(program):
     return None
 
 
-CONFIG_PREFIX = "captionpanel-cava-"
+CONFIG_PREFIX = "styledmediapanel-cava-"
 
 
 def remove_stale_configs(directory):
@@ -177,7 +177,7 @@ def main():
     port = option("port", 47213)
     cava = which(option("cava", "cava"))  # tests pass a fake cava
     if not cava:
-        print("captionpanel: cava not found", file=sys.stderr)
+        print("styledmediapanel: cava not found", file=sys.stderr)
         return 2
     server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)

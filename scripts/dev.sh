@@ -21,7 +21,7 @@ Usage: $(basename "$0") <command>
   reload    install + restart
   view      Run the widget in plasmoidviewer (needs plasma-sdk)
   lint      Run qmllint over all QML files
-  package   Build dist/caption-media-panel-<version>.plasmoid (for the KDE Store)
+  package   Build dist/styled-media-panel-<version>.plasmoid (for the KDE Store)
   logs      Follow plasmashell logs related to this widget
 EOF
 }
@@ -36,7 +36,7 @@ install_pkg() {
 
 # A .plasmoid is a zip of package/ with metadata.json at its root.
 package_pkg() {
-    local out="$ROOT/dist/caption-media-panel-$(meta Version).plasmoid"
+    local out="$ROOT/dist/styled-media-panel-$(meta Version).plasmoid"
     mkdir -p "$ROOT/dist"
     rm -f "$out"
     python3 - "$PKG" "$out" <<'PY'
@@ -70,6 +70,6 @@ case "${1:-}" in
         "$QMLLINT" -I /usr/lib/qt6/qml "$PKG"/contents/ui/*.qml "$PKG"/contents/config/*.qml
         ;;
     package) package_pkg ;;
-    logs) journalctl --user -f -o cat | grep --line-buffered -iE "captionpanel|caption media|qml" ;;
+    logs) journalctl --user -f -o cat | grep --line-buffered -iE "styledmediapanel|styled media|qml" ;;
     *) usage; exit 1 ;;
 esac
