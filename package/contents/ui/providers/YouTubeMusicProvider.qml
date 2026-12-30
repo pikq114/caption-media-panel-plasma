@@ -24,7 +24,7 @@ TranscriptProvider {
     // Short: it is shown in the popup footer and its source picker.
     displayName: "YT Music"
     canHandle: media !== null && media.track !== "" && media.artist !== ""
-        && Lrclib.matchesPlayer(media.identity, media.desktopEntry, media.url, players, urlPrefixes)
+    && Lrclib.matchesPlayer(media.identity, media.desktopEntry, media.url, players, urlPrefixes)
 
     // kmpris updates metadata one field at a time; wait until it has settled.
     // The previous track's lyrics go at once, though.
@@ -67,7 +67,7 @@ TranscriptProvider {
     function _fetchLyrics(key, q, videoId, orElse) {
         http.postJson(YTMusic.NEXT_URL, YTMusic.nextRequest(videoId), (ok, text, httpStatus) => {
             if (!ok) {
-                _failed("next", httpStatus);
+                orElse();
                 return;
             }
             const browseId = YTMusic.lyricsBrowseId(_parse(text));
@@ -77,7 +77,7 @@ TranscriptProvider {
             }
             http.postJson(YTMusic.BROWSE_URL, YTMusic.browseRequest(browseId), (ok2, text2, httpStatus2) => {
                 if (!ok2) {
-                    _failed("browse", httpStatus2);
+                    orElse();
                     return;
                 }
                 const response = _parse(text2);
@@ -99,7 +99,34 @@ TranscriptProvider {
                 _failed("search", httpStatus);
                 return;
             }
-            const candidates = YTMusic.searchCandidates(_parse(text), q).filter(song => song.videoId !== excludeVideoId);
+
+            const parsed = _parse(text);
+            const all = YTMusic.searchCandidates(parsed, q);
+            const wantTitle = String(q.track || "").toLowerCase();
+            const wantArtist = String(q.artist || "").toLowerCase();
+
+            const candidates = all.filter(song => {
+                if (song.videoId === excludeVideoId) {
+                    return false;
+                }
+                const title = String(song.title || "").toLowerCase();
+                const artist = String(song.artist || "").toLowerCase();
+
+                // 标题能拿到时要求匹配，避免“同歌手另一首歌”被当成第一候选
+                const titleOk = !wantTitle || !title
+                || title.indexOf(wantTitle) !== -1
+                || wantTitle.indexOf(title) !== -1;
+                const artistOk = !wantArtist || !artist
+                || artist.indexOf(wantArtist) !== -1
+                || wantArtist.indexOf(artist) !== -1;
+
+                const duration = Number(song.durationMs || song.duration || 0);
+                const lenOk = !media.lengthMs || !duration
+                || Math.abs(duration - media.lengthMs) < 15000;
+
+                return titleOk && artistOk && lenOk;
+            });
+
             if (candidates.length === 0) {
                 _miss(key, "no matching song for " + q.artist + " - " + q.track);
                 return;

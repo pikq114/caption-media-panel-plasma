@@ -350,6 +350,11 @@ KCM.SimpleKCM {
             Kirigami.FormData.isSection: true
         }
 
+    }
+        QQC2.CheckBox {
+            id: ytmusicLyricsEnabled
+            text: i18n("Synced lyrics from YouTube Music (Spotify, YouTube Music)")
+        }
         QQC2.CheckBox {
             id: neteaseEnabled
             Kirigami.FormData.label: i18n("Sources:")
@@ -359,11 +364,6 @@ KCM.SimpleKCM {
             id: preferRomanized
             enabled: neteaseEnabled.checked
             text: i18n("Romanized lyrics when available (e.g. romaji), else the original")
-        }
-        QQC2.CheckBox {
-            id: ytmusicLyricsEnabled
-            text: i18n("Synced lyrics from YouTube Music (Spotify, YouTube Music)")
-        }
         QQC2.CheckBox {
             id: lrclibEnabled
             text: i18n("Synced lyrics from LRCLIB (Spotify, YouTube Music)")
